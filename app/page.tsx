@@ -145,7 +145,7 @@ export default function DashboardPage() {
                 Coherent Dashboard
               </h1>
               <h2 className="text-sm text-black">
-                {dashboardName || 'Global Herbal Extract Market'}
+                {dashboardName || 'India Buyer Database'}
               </h2>
             </div>
           </div>
