@@ -721,6 +721,123 @@ function renderEpcTable() {
   )
 }
 
+// ─── DATA DICTIONARY ───
+
+interface DataDictionaryRow {
+  columnInsight: string
+  whatWeCapture: string
+  howItHelpsMembranium: string
+}
+
+const dataDictionaryRows: DataDictionaryRow[] = [
+  {
+    columnInsight: 'Company Type (Sub-segment)',
+    whatWeCapture: 'Importer, distributor, EPC type, OEM type, industrial sector, etc.',
+    howItHelpsMembranium: 'Targets the right buying route (direct vs EPC vs channel).',
+  },
+  {
+    columnInsight: 'Buying Role',
+    whatWeCapture: 'Specifier vs buyer vs influencer roles',
+    howItHelpsMembranium: 'Focuses outreach on decision makers who can convert to RFQs.',
+  },
+  {
+    columnInsight: 'Primary Applications',
+    whatWeCapture: 'Desal / industrial reuse / municipal reuse',
+    howItHelpsMembranium: 'Aligns SW RO positioning to highest-fit use cases.',
+  },
+  {
+    columnInsight: 'Estimated Volume Fit',
+    whatWeCapture: 'Maps each lead to minimum / optimal / project order bands',
+    howItHelpsMembranium: 'Keeps pipeline realistic vs target order sizes.',
+  },
+  {
+    columnInsight: 'Prepayment Fit',
+    whatWeCapture: 'High/Medium/Low likelihood of accepting 100% prepayment',
+    howItHelpsMembranium: 'Avoids leads that require credit terms.',
+  },
+  {
+    columnInsight: 'Lead-time Tolerance',
+    whatWeCapture: 'Sea vs air vs both; urgency patterns',
+    howItHelpsMembranium: 'Helps plan pilots vs bulk orders and manage expectations.',
+  },
+  {
+    columnInsight: 'Competitive Brand Exposure',
+    whatWeCapture: 'Which brands are currently used or specified',
+    howItHelpsMembranium: 'Supports replacement messaging and switching strategy.',
+  },
+  {
+    columnInsight: 'Openness to New Brand',
+    whatWeCapture: 'Qualitative score from signals + validation',
+    howItHelpsMembranium: 'Prioritizes leads likely to trial and adopt.',
+  },
+  {
+    columnInsight: 'Project Signals / Installed Base',
+    whatWeCapture: 'Tender signals, expansions, replacement cycles',
+    howItHelpsMembranium: 'Surfaces near-term opportunities (not generic contacts).',
+  },
+  {
+    columnInsight: 'Service Capability / After-sales',
+    whatWeCapture: 'Partner/OEM service readiness',
+    howItHelpsMembranium: 'Reduces adoption friction in India (commissioning + support).',
+  },
+  {
+    columnInsight: 'Suggested Pitch Angle',
+    whatWeCapture: 'Best wedge message per segment/use case',
+    howItHelpsMembranium: 'Standardizes and speeds sales conversations.',
+  },
+  {
+    columnInsight: 'Next Action',
+    whatWeCapture: 'Exact next step (intro, technical meet, pilot, etc.)',
+    howItHelpsMembranium: 'Turns the database into an execution plan.',
+  },
+  {
+    columnInsight: 'Priority + Fit Score',
+    whatWeCapture: 'Scoring model combining payment/volume/logistics/fit',
+    howItHelpsMembranium: 'Enables systematic calling + forecasting.',
+  },
+]
+
+function renderDataDictionaryTable() {
+  return (
+    <div>
+      <div className="px-6 py-3 border-b border-gray-200">
+        <p className="text-xs text-gray-600 italic">
+          Use this sheet to understand the insights we capture for each entity to match Membranium&apos;s requirements (order bands, prepayment, lead times, and buying route).
+        </p>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-[11px]" style={{ minWidth: '900px' }}>
+          <thead>
+            <tr>
+              <th className={`${headerBg} ${headerText} ${cellBorder} px-4 py-3 text-left font-semibold`} style={{ minWidth: '200px' }}>
+                Column / Insight
+              </th>
+              <th className={`${headerBg} ${headerText} ${cellBorder} px-4 py-3 text-left font-semibold`} style={{ minWidth: '350px' }}>
+                What we capture
+              </th>
+              <th className={`${headerBg} ${headerText} ${cellBorder} px-4 py-3 text-left font-semibold`} style={{ minWidth: '350px' }}>
+                How it helps Membranium
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {dataDictionaryRows.map((row, index) => {
+              const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-gray-50'
+              return (
+                <tr key={index} className={`${rowBg} hover:bg-blue-50 transition-colors`}>
+                  <td className={`${cellBorder} px-4 py-2.5 text-black font-medium`}>{row.columnInsight}</td>
+                  <td className={`${cellBorder} px-4 py-2.5 text-black`}>{row.whatWeCapture}</td>
+                  <td className={`${cellBorder} px-4 py-2.5 text-black`}>{row.howItHelpsMembranium}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
 // ─── MAIN COMPONENT ───
 
 const SECTIONS = [
@@ -735,6 +852,10 @@ const SECTIONS = [
   {
     title: 'EPC / Engineering Firms — India Target Buyer Database (RO SW 4" & 8")',
     renderer: renderEpcTable,
+  },
+  {
+    title: 'DATA DICTIONARY — What each column tells you (and how it helps close deals)',
+    renderer: renderDataDictionaryTable,
   },
 ]
 
